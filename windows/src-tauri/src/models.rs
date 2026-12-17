@@ -532,7 +532,7 @@ impl Default for AppSettings {
       silent_sync_interval_mins: 15,
       skills_watch_dir: String::new(),
       webdav: WebDavConfig::default(),
-      auto_check_updates: true,
+      auto_check_updates: false,
       relay: RelayConfig::default(),
     }
   }
