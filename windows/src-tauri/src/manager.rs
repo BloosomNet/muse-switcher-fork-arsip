@@ -1042,19 +1042,6 @@ impl AppManager {
       }
     });
 
-    // Startup 3.5s silent update check + 30-minute background polling
-    let mgr_upd = Arc::clone(self);
-    let app_upd = app.clone();
-    tauri::async_runtime::spawn(async move {
-      tokio::time::sleep(Duration::from_millis(3500)).await;
-      loop {
-        let enabled = mgr_upd.inner.lock().await.store.settings.auto_check_updates;
-        if enabled {
-          let _ = mgr_upd.perform_update_check(&app_upd, true).await;
-        }
-        tokio::time::sleep(Duration::from_secs(1800)).await;
-      }
-    });
   }
 
   pub async fn perform_update_check(&self, app: &AppHandle, silent: bool) -> ManagerSnapshot {
